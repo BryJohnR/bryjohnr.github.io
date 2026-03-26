@@ -1,0 +1,339 @@
+@font-face {
+  font-family: "Roboto";
+  src: url("./fonts/Roboto-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "RobotoBold";
+  src: url("./fonts/Roboto-Bold.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --bg: #a6c4ca49;
+  --primary-color: #ffffff;
+  --text-color: #1a1207;
+
+  --accent-1: #17c1e5;
+  --accent-2: #00af91;
+  --accent-3: #107061;
+  --accent-4: #243934;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--text-color);
+}
+
+body {
+  font-family: "Roboto", Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  justify-content: center;
+  align-items: center;
+  line-height: 1.6em;
+}
+
+p {
+  text-wrap-style: pretty;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(50px, 1fr));
+  grid-auto-rows: 300px;
+  grid-template-areas:
+    "profile summary summary service"
+    "profile linkedin email phone"
+    "exp exp exp skill"
+    "exp exp exp educ";
+  gap: 1em;
+  padding: 20px;
+  width: min(75em, 100%);
+  margin: auto;
+  justify-content: center;
+}
+
+section {
+  padding: 10px 20px;
+  border-radius: 2rem;
+  background-color: var(--primary-color);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "RobotoBold", Arial, sans-serif;
+  text-wrap-style: balance;
+}
+
+h1 {
+  grid-area: header;
+  display: block;
+  line-height: 125%;
+}
+
+h2::before {
+  content: "[ ";
+  color: var(--accent-2);
+}
+
+h2::after {
+  content: " ]";
+  color: var(--accent-2);
+}
+
+.profile-badge {
+  grid-area: profile;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile-badge img {
+  width: 100%;
+  border-radius: 50%;
+}
+
+.summary {
+  grid-area: summary;
+  padding: 30px;
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+
+.summary-details .text-details {
+  margin-top: 10px;
+}
+
+.get-in-touch-linkedin {
+  grid-area: linkedin;
+  padding: 20px;
+  background-color: var(--accent-1);
+
+  opacity: 1;
+  transform: none;
+  will-change: transform;
+  box-shadow: rgba(10, 16, 20, 0) 0px 0px 0px 0px;
+}
+
+.get-in-touch-email {
+  grid-area: email;
+  padding: 20px;
+  background-color: var(--accent-2);
+}
+
+.get-in-touch-phone {
+  grid-area: phone;
+  padding: 20px;
+  background-color: var(--accent-4);
+  color: var(--primary-color);
+}
+
+.icon {
+  filter: invert(1);
+}
+
+.get-in-touch-linkedin a,
+.get-in-touch-email a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+.get-in-touch-linkedin:hover,
+.get-in-touch-email:hover {
+  opacity: 1;
+  transform: translateY(-4px);
+  will-change: transform;
+  box-shadow: rgba(10, 16, 20, 0.08) 0px 12px 16px 0px;
+  transition: 0.3s ease;
+}
+
+.get-in-touch-linkedin .details,
+.get-in-touch-email .details,
+.get-in-touch-phone .details {
+  border-top: 1px solid var(--primary-color);
+  text-align: end;
+}
+
+.get-in-touch-linkedin img,
+.get-in-touch-email img,
+.get-in-touch-phone img {
+  height: 98px;
+}
+
+.education {
+  grid-area: educ;
+  padding: 20px;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.education .details {
+  margin-top: 10px;
+}
+
+.education .details .year {
+  background-color: var(--accent-3);
+  border-radius: 25px;
+  color: var(--primary-color);
+  place-content: center;
+  align-items: center;
+  width: min-content;
+  height: min-content;
+  padding: 4px 12px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill {
+  grid-area: skill;
+  padding: 20px;
+}
+
+.skill .skill-details {
+  display: ruby;
+  margin-top: 10px;
+}
+
+.skill .skill-details p {
+  background-color: var(--accent-3);
+  border-radius: 25px;
+  color: var(--primary-color);
+  place-content: center;
+  align-items: center;
+  width: min-content;
+  height: min-content;
+  padding: 4px 12px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  margin: 10px auto 0;
+}
+
+.experience {
+  grid-area: exp;
+  padding: 30px;
+  display: grid;
+  gap: 1em;
+}
+
+.experience .experience-details {
+  margin-top: 10px;
+}
+
+.experience .experience-details .content {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.9rem 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.experience .experience-details .content:last-child {
+  border-bottom: none;
+}
+
+.experience .experience-action a {
+  background-color: var(--primary-color);
+  font-weight: 600;
+  color: var(--text-color);
+  text-decoration: none;
+  border: solid 1px var(--accent-4);
+  border-radius: 25px;
+  padding: 10px 20px;
+  width: min-content;
+  height: min-content;
+}
+
+.experience .experience-action a:hover {
+  background-color: var(--accent-3);
+  color: var(--primary-color);
+  transition: 0.3s ease;
+}
+
+.experience .experience-action a::after {
+  background-image: url(./img/svg/diagonal-arrow-right-up.svg);
+  background-size: 20px;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  content: "";
+}
+
+.experience .experience-action a:hover::after {
+  filter: invert(1);
+}
+
+.service {
+  grid-area: service;
+  padding: 20px;
+
+  display: grid;
+  gap: 1em;
+}
+
+.slider {
+  min-width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.card {
+  min-width: 100%;
+  border-radius: 25px;
+}
+
+.card h3 {
+  color: var(--accent-3);
+}
+
+@media (max-width: 767.98px) {
+  .grid-layout {
+    grid-template-rows: repeat(1, 1fr);
+    grid-template-columns: repeat(2, minmax(50px, 1fr));
+    grid-auto-rows: min-content;
+    /* height: min-content; */
+    grid-template-areas:
+      "profile profile"
+      "summary summary"
+      "service service"
+      "linkedin email"
+      "exp exp"
+      "skill skill"
+      "educ educ";
+  }
+
+  .get-in-touch-linkedin .details,
+  .get-in-touch-email .details,
+  .get-in-touch-phone {
+    display: none;
+  }
+
+  .icon-logo {
+    text-align: center;
+  }
+
+  .experience .experience-details .content {
+    display: block;
+    justify-content: center;
+    margin: 1.9rem 0;
+  }
+}
