@@ -1,3 +1,32 @@
+//Toggle theme
+
+const toggles = document.querySelectorAll("#toggleTheme");
+const moon = document.querySelector(".moon");
+
+//Get theme of last active
+if (localStorage.getItem("theme") === "dark-theme") {
+  document.body.classList.add("dark-theme");
+  const current = document.querySelector("#toggleTheme.active");
+  current.classList.remove("active");
+  moon.classList.add("active");
+}
+
+toggles.forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const current = document.querySelector("#toggleTheme.active");
+    current.classList.remove("active");
+    toggle.classList.add("active");
+
+    if (document.body.classList.contains("dark-theme")) {
+      document.body.classList.remove("dark-theme");
+      localStorage.setItem("theme", "light");
+    } else {
+      document.body.classList.add("dark-theme");
+      localStorage.setItem("theme", "dark-theme");
+    }
+  });
+});
+
 const slides = document.querySelector(".slides");
 const totalSlides = document.querySelectorAll(".card").length;
 

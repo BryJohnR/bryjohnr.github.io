@@ -13,9 +13,25 @@
 }
 
 :root {
-  --bg: #a6c4ca49;
-  --primary-color: #ffffff;
-  --text-color: #1a1207;
+  /* Light  */
+  --bg-light: #a6c4ca49;
+  --primary-color-light: #ffffff;
+  --text-color-light: #1a1207;
+  --filter-light: brightness(0) saturate(100%);
+
+  /* Dark */
+  --bg-dark: #141414;
+  --primary-color-dark: #1c1c1c;
+  --text-color-dark: #ffffff;
+  --filter-dark: brightness(0) saturate(100%) invert(100%) sepia(0%)
+    saturate(7485%);
+
+  /* Default (Light) */
+  --bg: var(--bg-light);
+  --primary-color: var(--primary-color-light);
+  --text-color: var(--text-color-light);
+  --filter: var(--filter-light);
+  --filter-2: var(--filter-dark);
 
   --accent-1: #17c1e5;
   --accent-2: #00af91;
@@ -29,15 +45,20 @@
   box-sizing: border-box;
 }
 
-html {
-  color: var(--text-color);
+body.dark-theme {
+  --bg: var(--bg-dark);
+  --primary-color: var(--primary-color-dark);
+  --text-color: var(--text-color-dark);
+  --filter: var(--filter-dark);
+  --filter-2: var(--filter-light);
 }
 
 body {
+  background-color: var(--bg);
+  color: var(--text-color);
   font-family: "Roboto", Arial, sans-serif;
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: var(--bg);
   justify-content: center;
   align-items: center;
   line-height: 1.6em;
@@ -64,10 +85,99 @@ p {
   justify-content: center;
 }
 
+.toggle-theme-mode {
+  bottom: 40px;
+  flex: 0 0 auto;
+  height: 50px;
+  left: 50%;
+  position: fixed;
+  transform: translateX(-50%);
+  width: auto;
+  z-index: 3;
+}
+
+.toggle-theme-mode .mode {
+  backdrop-filter: blur(3px);
+  background-color: var(--bg);
+  height: 100%;
+  border-radius: 80px;
+  opacity: 1;
+
+  flex-flow: row;
+  place-content: center;
+  align-items: center;
+  gap: 0;
+  width: min-content;
+  height: 48px;
+  padding: 6px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.toggle-theme-mode .mode #toggleTheme {
+  border-radius: 64px;
+  opacity: 1;
+
+  display: flex;
+  flex-flow: row;
+  place-content: center;
+  align-items: center;
+  gap: 0;
+  width: 48px;
+  height: 100%;
+  padding: 0;
+  text-decoration: none;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.toggle-theme-mode .mode #toggleTheme img {
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+
+#toggleTheme.active {
+  background-color: var(--primary-color);
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+#toggleTheme img {
+  filter: var(--filter);
+}
+
 section {
   padding: 10px 20px;
   border-radius: 2rem;
   background-color: var(--primary-color);
+
+  -webkit-animation: scale-up-center 0.5s ease-in-out both;
+  animation: scale-up-center 0.5s ease-in-out both;
+}
+
+@-webkit-keyframes scale-up-center {
+  0% {
+    -webkit-transform: scale(0.5);
+    transform: scale(0.5);
+  }
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+}
+@keyframes scale-up-center {
+  0% {
+    -webkit-transform: scale(0.5);
+    transform: scale(0.5);
+  }
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
 }
 
 h1,
@@ -118,8 +228,13 @@ h2::after {
   margin-top: 10px;
 }
 
+.highlight {
+  color: var(--accent-2);
+}
+
 .get-in-touch-linkedin {
   grid-area: linkedin;
+  place-content: center;
   padding: 20px;
   background-color: var(--accent-1);
 
@@ -131,19 +246,22 @@ h2::after {
 
 .get-in-touch-email {
   grid-area: email;
+  place-content: center;
   padding: 20px;
   background-color: var(--accent-2);
+
+  opacity: 1;
+  transform: none;
+  will-change: transform;
+  box-shadow: rgba(10, 16, 20, 0) 0px 0px 0px 0px;
 }
 
 .get-in-touch-phone {
   grid-area: phone;
+  place-content: center;
   padding: 20px;
   background-color: var(--accent-4);
   color: var(--primary-color);
-}
-
-.icon {
-  filter: invert(1);
 }
 
 .get-in-touch-linkedin a,
@@ -155,15 +273,17 @@ h2::after {
 .get-in-touch-linkedin:hover,
 .get-in-touch-email:hover {
   opacity: 1;
-  transform: translateY(-4px);
-  will-change: transform;
-  box-shadow: rgba(10, 16, 20, 0.08) 0px 12px 16px 0px;
-  transition: 0.3s ease;
+  transform: translateY(-4px) !important;
+  will-change: transform !important;
+  box-shadow: rgba(10, 16, 20, 0.08) 0px 12px 16px 0px !important;
+  transition: 0.3s ease !important;
 }
 
 .get-in-touch-linkedin .details,
 .get-in-touch-email .details,
 .get-in-touch-phone .details {
+  font-family: "RobotoBold", Arial, sans-serif;
+  font-size: 0.9rem;
   border-top: 1px solid var(--primary-color);
   text-align: end;
 }
@@ -172,6 +292,7 @@ h2::after {
 .get-in-touch-email img,
 .get-in-touch-phone img {
   height: 98px;
+  filter: invert(1);
 }
 
 .education {
@@ -265,16 +386,17 @@ h2::after {
 }
 
 .experience .experience-action a::after {
+  content: "";
   background-image: url(./img/svg/diagonal-arrow-right-up.svg);
   background-size: 20px;
   display: inline-block;
   width: 16px;
   height: 16px;
-  content: "";
+  filter: var(--filter);
 }
 
 .experience .experience-action a:hover::after {
-  filter: invert(1);
+  filter: var(--filter-2);
 }
 
 .service {
